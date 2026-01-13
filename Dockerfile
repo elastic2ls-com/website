@@ -6,6 +6,7 @@ COPY --chown=jekyll:jekyll Gemfile .
 COPY --chown=jekyll:jekyll Gemfile.lock .
 
 RUN bundle install --quiet
-RUN JEKYLL_ENV=production jekyll build
+RUN bundle exec jekyll clean
+RUN bundle exec jekyll build
 
 CMD ["jekyll", "serve"]

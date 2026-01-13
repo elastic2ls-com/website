@@ -67,11 +67,11 @@ defaults:
   -
     scope:
       path: ""
-      type: "posts"
+      type: blog
     values:
-      layout: "post"
-      comments: true  # add comments to all blog posts
-      social-share: true # add social media sharing buttons to all blog posts
+      layout: post
+      comments: true
+      social-share: true
   -
     scope:
       path: "" # all files
@@ -101,6 +101,7 @@ plugins:
 
 sass:
   style: compressed
+
 
 
 
@@ -141,4 +142,6 @@ sass:
 
 collections:
   blog:
+    output: true
+  tag:
     output: true

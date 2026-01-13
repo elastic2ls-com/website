@@ -2,7 +2,7 @@
 layout: post
 title: Java-Keystore erklärt
 subtitle: Ein schnelle Übersicht über den Java Keystore und die gängigsten Optionen um eure Schlüssel- und Zertifikate zu verwalten. z.B. (auflisten, hinzufügen, löschen, prüfen) Es ermöglicht euch, eigenenSchlüsselpaare und Zertifikate zu verwalten.
-tags: [Java Keystore Schlüsselverwaltung Zertifikatsverwaltung Befehle Erstellen Importieren Prüfen Default Passwort]
+tags: [Java Keystore, Schlüsselverwaltung, Zertifikatsverwaltung]
 categories: [Howtos]
 ---
 # {{ page.title }}

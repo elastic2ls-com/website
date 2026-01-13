@@ -14,7 +14,23 @@
   {% if page.keywords %}
   <meta name="keywords" content="{{ page.keywords }}"/>
   {% endif %}
-  <link rel="shortcut icon" href="/favicon.ico">
+    {% if page.keywords %}
+    <meta name="keywords" content="{{ page.keywords }}"/>
+    {% else %}
+    {% if page.tags %}
+    <meta name="keywords" content="{% for tag in page.tags %}{{ tag }}{% unless forloop.last %}, {% endunless %}{% endfor %}">
+    {% endif %}
+    {% endif %}
+
+    {% if page.category %}
+    <meta name="topic" content="{{ page.category }}">
+    {% endif %}
+
+    {% if page.lernziele %}
+    <meta name="learning_objectives" content="{% for ziel in page.lernziele %}{{ ziel }}{% unless forloop.last %}; {% endunless %}{% endfor %}">
+    {% endif %}
+
+    <link rel="shortcut icon" href="/favicon.ico">
   <link rel="manifest" href="/manifest.json">
 <!--  <link rel="stylesheet" href="/css/manni.css" async>-->
 
@@ -164,4 +180,5 @@
   <link href="/icon/apple_splash_750.png" sizes="750x1334" rel="apple-touch-startup-image" />
   <link href="/icon/apple_splash_640.png" sizes="640x1136" rel="apple-touch-startup-image" />
   <!-- splash screen apple-->
+  {% include jsonld-article.html %}
 </head>

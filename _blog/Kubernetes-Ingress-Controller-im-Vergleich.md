@@ -1,9 +1,18 @@
 ---
 layout: post
 title: "Kubernetes Ingress Controller im Vergleich"
-subtitle:  "Die optimale Wahl für Ihre Anforderungen"
-categories: [DevOps]
+subtitle: "Die optimale Wahl für Ihre Anforderungen"
+date: 2024-11-15
+categories: [ Kubernetes]
+tags: [kubernetes, ingress, networking, traefik, nginx]
+lernziele:
+  - Du verstehst den Unterschied zwischen den drei wichtigsten Ingress Controllern.
+  - Du kannst entscheiden, welcher Controller für deinen Anwendungsfall passt.
+share-img: /img/ingress_controller-1170.webp
+meta-title: "Vergleich: NGINX, Traefik & HAProxy als Kubernetes Ingress Controller"
+meta-description: "Dieser Leitfaden hilft dir bei der Auswahl des richtigen Kubernetes Ingress Controllers – mit Fokus auf NGINX, Traefik und HAProxy."
 ---
+
 # {{ page.title }}
 ## {{ page.subtitle }}
 

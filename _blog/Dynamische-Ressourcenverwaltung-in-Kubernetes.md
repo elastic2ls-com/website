@@ -1,11 +1,28 @@
 ---
 layout: post
 title: "Dynamische Ressourcenverwaltung in Kubernetes"
-subtitle:  "Der Cluster Autoscaler im Detail"
-categories: [DevOps]
+subtitle: "Der Cluster Autoscaler im Detail"
+date: 2025-04-16
+categories: [ Kubernetes]
+tags: [cluster-autoscaler, kubernetes, devops, skalierung, node-group, karpenter]
+lernziele:
+  - Cluster-Autoscaler verstehen und einsetzen
+  - Unterschied CAS vs. Karpenter kennen
+  - Ressourcenbewusste Skalierung umsetzen
+share-img: /img/resource_scheduler-1170.webp
+meta-title: "Kubernetes Cluster Autoscaler verstehen und konfigurieren"
+meta-description: "Ein praxisnaher Leitfaden zur automatischen Skalierung in Kubernetes mit dem Cluster Autoscaler – inkl. Setup, Expanders und Karpenter-Vergleich."
 ---
+
 # {{ page.title }}
 ## {{ page.subtitle }}
+
+
+<ul>
+  {% for tag in site.tags %}
+    <li><a href="/tag/{{ tag[0] }}">{{ tag[0] }}</a></li>
+  {% endfor %}
+</ul>
 
 
 ![finops](../../img/resource_scheduler-1170.webp)

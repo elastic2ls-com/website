@@ -4,14 +4,66 @@ layout: base
 
 {% include header.html type="post" %}
 <div class="container">
-    <div class="row">
-      <div class="blog-width">
-        <div class="grid">
-          <article role="main" class="blog-post">
-            {{ content }}
-          </article>
-          {% include related.html %}
-        </div>
+  <div class="row">
+    <div class="blog-width">
+      <div class="grid">
+        <article role="main" class="blog-post">
+          {{ content }}
+
+<!--          {% if page.tags %}-->
+<!--          <div class="blog-meta">-->
+<!--            <h4>Tags</h4>-->
+<!--            <p>-->
+<!--              {% for tag in page.tags %}-->
+<!--              <a href="/tags/{{ tag | slugify }}/" class="label label-default">{{ tag }}</a>{% unless forloop.last %} {% endunless %}-->
+<!--              {% endfor %}-->
+<!--            </p>-->
+<!--          </div>-->
+<!--          {% endif %}-->
+          {% if page.tags %}
+          <p class="tags">
+            {% for tag in page.tags %}
+            <a href="{{ '/tag/' | append: tag | downcase | replace: ' ', '-' | relative_url }}" class="label label-default">{{ tag }}</a>
+            {% endfor %}
+          </p>
+          {% endif %}
+
+          {% if page.lernziele %}
+          <div class="lernziele">
+            <h4>Lernziele</h4>
+            <ul>
+              {% for ziel in page.lernziele %}
+              <li>{{ ziel }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+<!--          {% if page.voraussetzungen %}-->
+<!--          <div class="voraussetzungen">-->
+<!--            <h4>Voraussetzungen</h4>-->
+<!--            <ul>-->
+<!--              {% for v in page.voraussetzungen %}-->
+<!--              <li><a href="/blog/{{ v | slugify }}/">{{ v | replace: ".md", "" }}</a></li>-->
+<!--              {% endfor %}-->
+<!--            </ul>-->
+<!--          </div>-->
+<!--          {% endif %}-->
+
+          {% if page.related %}
+          <div class="related-posts">
+            <h4>Verwandte Artikel</h4>
+            <ul>
+              {% for r in page.related %}
+              <li><a href="/blog/{{ r | slugify }}/">{{ r | replace: ".md", "" }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+        </article>
+
+        {% include related.html %}
       </div>
     </div>
   </div>

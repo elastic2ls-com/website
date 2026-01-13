@@ -1,0 +1,33 @@
+1_redeploy_backend_dev:
+  extends: .deploy
+  stage: redeploy_app_dev
+  variables:
+    VAULT_AWS_ROLE: $VAULT_AWS_ROLE_DEV
+    VAULT_ROLE: $VAULT_ROLE_DEV
+    AWS_ENV: dev
+  rules:
+    - if: $BACKEND_COMMIT_HASH && $REDEPLOY_BACKEND_DEV
+      when: on_success
+    - when: never
+      allow_failure: true
+  before_script: # setup yq and replace image tag in config with env var
+    - echo $BACKEND_COMMIT_HASH
+    - sudo wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O /usr/bin/yq && sudo chmod +x /usr/bin/yq
+    - TAG_NAME=${BACKEND_COMMIT_HASH} yq -i '.infra.backend.imageTag = strenv(TAG_NAME)' config/${AWS_ENV}.yaml
+
+  after_script:
+      # Git-Konfiguration setzen, wenn sie noch nicht gesetzt wurde
+      - git config --global user.email "ci-bot@example.com"
+      - git config --global user.name "CI Bot"
+      # Dateiänderungen stagen (z.B. die konfig/${AWS_ENV}.yaml wurde im before_script geändert)
+      - git add config/${AWS_ENV}.yaml
+      # Prüfen, ob es Änderungen gibt und committen
+      - |
+        if ! git diff-index --quiet HEAD --; then
+          echo "Änderungen gefunden, committe Änderungen..."
+          git commit -m "Update backend image tag to ${BACKEND_COMMIT_HASH}"
+        else
+          echo "Keine Änderungen vorhanden, Commit übersprungen"
+        fi
+      # Push mittels CI_JOB_TOKEN
+      - git push https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/<namespace>/<repo>.git HEAD:${CI_COMMIT_REF_NAME}

@@ -1,0 +1,32 @@
+{% comment %} JSON-LD Structured Data for Articles {% endcomment %}
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "author": {
+            "@type": "Person",
+            "name": "{{ site.author.name | default: 'Autor' }}"
+        },
+        "headline": "{{ page.title | default: site.title }}",
+        "description": "{{ page.meta-description | default: page.subtitle | default: site.description }}",
+        "keywords": [{% if page.keywords %}"{{ page.keywords }}"{% elsif page.tags %}{% for tag in page.tags %}"{{ tag }}"{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}],
+        "learningResourceType": "HowTo",
+        "educationalUse": "learn",
+    {% if page.category %}"about": "{{ page.category }}",
+    "articleSection": "{{ page.category }}",
+    {% endif %}
+    "publisher": {
+    "@type": "Organization",
+    "name": "{{ site.title | default: 'elastic2ls' }}"
+    },
+    {% if page.date %}"datePublished": "{{ page.date | date_to_xmlschema }}",
+    {% endif %}
+    {% if page.url %}"mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ page.url | absolute_url }}"
+    },
+    {% endif %}
+    {% if page.share-img or site.avatar %}"image": "{{ page.share-img | default: site.avatar | absolute_url }}"
+    {% endif %}
+    }
+</script>
