@@ -9,3 +9,5 @@ gem "rouge"
 gem "kramdown"
 
 gem 'jekyll-include-cache'
+
+gem "jekyll-sass-converter", "~> 2.2"
